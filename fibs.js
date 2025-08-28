@@ -14,3 +14,14 @@ function fibs(n) {
   return output;
 }
 console.log(fibs(17));
+
+let fibsRec = function (n) {
+  if (n <= 0) return [0];
+  if (n === 1) return [0, 1];
+
+  let prev = fibsRec(n - 1);
+  prev.push(prev[n - 1] + prev[n - 2]);
+  return prev;
+};
+
+console.log(fibsRec(8));
