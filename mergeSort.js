@@ -21,10 +21,13 @@ let merge = function (a, b) {
   let i = 0;
   let j = 0;
 
+  // when there are values in both lists, compare the active values
   while (i < a.length && j < b.length) {
     if (a[i] <= b[j]) merged.push(a[i++]);
     else if (a[i] > b[j]) merged.push(b[j++]);
   }
+
+  // when one list is empty, add the remaining values from the other list
   for (; i < a.length; i++) {
     merged.push(a[i]);
   }
